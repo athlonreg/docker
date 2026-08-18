@@ -56,10 +56,10 @@ REPO_NAME  ?= quay.io/taolu
 IMAGE_NAME ?= postgis
 
 DOCKER=docker
-DOCKERHUB_DESC_IMG=peterevans/dockerhub-description:latest
+DOCKERHUB_DESC_IMG=peterevans/dockerhub-description:4
 
 GIT=git
-OFFIMG_LOCAL_CLONE=$(HOME)/IdeaProjects/official-images
+OFFIMG_LOCAL_CLONE=$(HOME)/official-images
 OFFIMG_REPO_URL=https://github.com/docker-library/official-images.git
 
 
@@ -76,17 +76,17 @@ update:
 define build-version
 build-$1:
 ifeq ($(do_default),true)
-	$(DOCKER) buildx build --platform="linux/arm64,linux/amd64" --push --pull -t ghcr.io/athlonreg/$(IMAGE_NAME):$(shell echo $1) $1
-	$(DOCKER) buildx build --platform="linux/arm64,linux/amd64" --push --pull -t quay.io/taolu/$(IMAGE_NAME):$(shell echo $1) $1
-	$(DOCKER) buildx build --platform="linux/arm64,linux/amd64" --push --pull -t registry.cn-hangzhou.aliyuncs.com/geovis-aiplatform/$(IMAGE_NAME):$(shell echo $1) $1
+	$(DOCKER) buildx build --platform="linux/arm64,linux/amd64" --provenance=false --push --pull -t ghcr.io/athlonreg/$(IMAGE_NAME):$(shell echo $1) $1
+	$(DOCKER) buildx build --platform="linux/arm64,linux/amd64" --provenance=false --push --pull -t quay.io/taolu/$(IMAGE_NAME):$(shell echo $1) $1
+	$(DOCKER) buildx build --platform="linux/arm64,linux/amd64" --provenance=false --push --pull -t registry.cn-hangzhou.aliyuncs.com/geovis-aiplatform/$(IMAGE_NAME):$(shell echo $1) $1
 
 	$(DOCKER) images          $(REPO_NAME)/$(IMAGE_NAME):$(shell echo $1)
 endif
 ifeq ($(do_alpine),true)
 ifneq ("$(wildcard $1/alpine)","")
-	$(DOCKER) buildx build --platform="linux/arm64,linux/amd64" --push --pull -t ghcr.io/athlonreg/$(IMAGE_NAME):$(shell echo $1)-alpine $1/alpine
-	$(DOCKER) buildx build --platform="linux/arm64,linux/amd64" --push --pull -t quay.io/taolu/$(IMAGE_NAME):$(shell echo $1)-alpine $1/alpine
-	$(DOCKER) buildx build --platform="linux/arm64,linux/amd64" --push --pull -t registry.cn-hangzhou.aliyuncs.com/geovis-aiplatform/$(IMAGE_NAME):$(shell echo $1)-alpine $1/alpine
+	$(DOCKER) buildx build --platform="linux/arm64,linux/amd64" --provenance=false --push --pull -t ghcr.io/athlonreg/$(IMAGE_NAME):$(shell echo $1)-alpine $1/alpine
+	$(DOCKER) buildx build --platform="linux/arm64,linux/amd64" --provenance=false --push --pull -t quay.io/taolu/$(IMAGE_NAME):$(shell echo $1)-alpine $1/alpine
+	$(DOCKER) buildx build --platform="linux/arm64,linux/amd64" --provenance=false --push --pull -t registry.cn-hangzhou.aliyuncs.com/geovis-aiplatform/$(IMAGE_NAME):$(shell echo $1)-alpine $1/alpine
 	$(DOCKER) images          $(REPO_NAME)/$(IMAGE_NAME):$(shell echo $1)-alpine
 endif
 endif
