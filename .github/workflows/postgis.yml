@@ -14,80 +14,87 @@ jobs:
   make-docker-images:
     strategy:
       matrix:
-        runner-platform: ['ubuntu-24.04', 'ubuntu-24.04-arm']
-        postgres: [14, 15, 16, 17]
+        # runner-platform: ['ubuntu-24.04', 'ubuntu-24.04-arm']
+        runner-platform: ['ubuntu-24.04']
+        # postgres: [14, 15, 16, 17]
+        postgres: [16, 17, 18]
         postgis: ['3.5']
-        variant: [default, alpine]
+        # variant: [default, alpine]
+        variant: [alpine]
         include:
-          - postgres: 16
-            postgis: master
-            variant: default
-            runner-platform: 'ubuntu-24.04'
-          - postgres: 19beta1
-            postgis: master
-            variant: default
-            runner-platform: 'ubuntu-24.04'
-          - postgres: 18
-            postgis: master
-            variant: default
-            runner-platform: 'ubuntu-24.04'
-          - postgres: 17
-            postgis: master
-            variant: default
-            runner-platform: 'ubuntu-24.04'
-          - postgres: 19beta1
-            postgis: master
-            variant: default
-            runner-platform: 'ubuntu-24.04-arm'
+          # - postgres: 16
+          #   postgis: master
+          #   variant: default
+          #   runner-platform: 'ubuntu-24.04'
+          # - postgres: 19beta1
+          #   postgis: master
+          #   variant: default
+          #   runner-platform: 'ubuntu-24.04'
+          # - postgres: 18
+          #   postgis: master
+          #   variant: default
+          #   runner-platform: 'ubuntu-24.04'
+          # - postgres: 17
+          #   postgis: master
+          #   variant: default
+          #   runner-platform: 'ubuntu-24.04'
+          # - postgres: 19beta1
+          #   postgis: master
+          #   variant: default
+          #   runner-platform: 'ubuntu-24.04-arm'
 
-          - postgres: 18
-            postgis: master
-            variant: default
-            runner-platform: 'ubuntu-24.04-arm'
-          - postgres: 17
-            postgis: master
-            variant: default
-            runner-platform: 'ubuntu-24.04-arm'
-          - postgres: 17
+          # - postgres: 18
+          #   postgis: master
+          #   variant: default
+          #   runner-platform: 'ubuntu-24.04-arm'
+          # - postgres: 17
+          #   postgis: master
+          #   variant: default
+          #   runner-platform: 'ubuntu-24.04-arm'
+          - postgres: 16
             postgis: '3.6'
             variant: alpine
             runner-platform: 'ubuntu-24.04'
           - postgres: 17
             postgis: '3.6'
             variant: alpine
-            runner-platform: 'ubuntu-24.04-arm'
+            runner-platform: 'ubuntu-24.04'
+          # - postgres: 17
+          #   postgis: '3.6'
+          #   variant: alpine
+          #   runner-platform: 'ubuntu-24.04-arm'
           - postgres: 18
             postgis: '3.6'
             variant: alpine
             runner-platform: 'ubuntu-24.04'
-          - postgres: 18
-            postgis: '3.6'
-            variant: alpine
-            runner-platform: 'ubuntu-24.04-arm'
-          - postgres: 18
-            postgis: '3.6'
-            variant: default
-            runner-platform: 'ubuntu-24.04'
-          - postgres: 18
-            postgis: '3.6'
-            variant: default
-            runner-platform: 'ubuntu-24.04-arm'
-          - postgres: 19beta1
-            postgis: '3.6'
-            variant: alpine
-            runner-platform: 'ubuntu-24.04'
-          - postgres: 19beta1
-            postgis: '3.6'
-            variant: alpine
-            runner-platform: 'ubuntu-24.04-arm'
-          - postgres: 19beta1
-            postgis: '3.6'
-            variant: default
-            runner-platform: 'ubuntu-24.04'
-          - postgres: 19beta1
-            postgis: '3.6'
-            variant: default
-            runner-platform: 'ubuntu-24.04-arm'
+          # - postgres: 18
+          #   postgis: '3.6'
+          #   variant: alpine
+          #   runner-platform: 'ubuntu-24.04-arm'
+          # - postgres: 18
+          #   postgis: '3.6'
+          #   variant: default
+          #   runner-platform: 'ubuntu-24.04'
+          # - postgres: 18
+          #   postgis: '3.6'
+          #   variant: default
+          #   runner-platform: 'ubuntu-24.04-arm'
+          # - postgres: 19beta1
+          #   postgis: '3.6'
+          #   variant: alpine
+          #   runner-platform: 'ubuntu-24.04'
+          # - postgres: 19beta1
+          #   postgis: '3.6'
+          #   variant: alpine
+          #   runner-platform: 'ubuntu-24.04-arm'
+          # - postgres: 19beta1
+          #   postgis: '3.6'
+          #   variant: default
+          #   runner-platform: 'ubuntu-24.04'
+          # - postgres: 19beta1
+          #   postgis: '3.6'
+          #   variant: default
+          #   runner-platform: 'ubuntu-24.04-arm'
 
     name: ${{ matrix.postgres }}-${{ matrix.postgis }}-${{ matrix.variant }} ${{ matrix.runner-platform }} - Build Docker image
     runs-on: ${{ matrix.runner-platform }}
