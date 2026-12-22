@@ -2,7 +2,7 @@
 # When processing the rules for tagging and pushing container images with the
 # "latest" tag, the following variable will be the version that is considered
 # to be the latest.
-LATEST_VERSION=17-3.5
+LATEST_VERSION=18-3.7
 
 # The following flags are set based on VERSION and VARIANT environment variables
 # that may have been specified, and are used by rules to determine which
@@ -68,7 +68,7 @@ build: $(foreach version,$(VERSIONS),build-$(version))
 all: update build test
 
 update:
-	$(DOCKER) run --rm -v $$(pwd):/work -w /work buildpack-deps ./update.sh
+	$(DOCKER) run --rm -v $$(pwd):/work -w /work docker.io/buildpack-deps ./update.sh
 
 
 ### RULES FOR BUILDING ###
@@ -76,17 +76,12 @@ update:
 define build-version
 build-$1:
 ifeq ($(do_default),true)
-	$(DOCKER) buildx build --platform="linux/arm64,linux/amd64" --provenance=false --push --pull -t ghcr.io/athlonreg/$(IMAGE_NAME):$(shell echo $1) $1
-	$(DOCKER) buildx build --platform="linux/arm64,linux/amd64" --provenance=false --push --pull -t quay.io/taolu/$(IMAGE_NAME):$(shell echo $1) $1
-	$(DOCKER) buildx build --platform="linux/arm64,linux/amd64" --provenance=false --push --pull -t registry.cn-hangzhou.aliyuncs.com/geovis-aiplatform/$(IMAGE_NAME):$(shell echo $1) $1
-
+	$(DOCKER) buildx build --platform="linux/arm64,linux/amd64" --provenance=false --push --pull -t $(REPO_NAME)/$(IMAGE_NAME):$(shell echo $1) $1
 	$(DOCKER) images          $(REPO_NAME)/$(IMAGE_NAME):$(shell echo $1)
 endif
 ifeq ($(do_alpine),true)
 ifneq ("$(wildcard $1/alpine)","")
-	$(DOCKER) buildx build --platform="linux/arm64,linux/amd64" --provenance=false --push --pull -t ghcr.io/athlonreg/$(IMAGE_NAME):$(shell echo $1)-alpine $1/alpine
-	$(DOCKER) buildx build --platform="linux/arm64,linux/amd64" --provenance=false --push --pull -t quay.io/taolu/$(IMAGE_NAME):$(shell echo $1)-alpine $1/alpine
-	$(DOCKER) buildx build --platform="linux/arm64,linux/amd64" --provenance=false --push --pull -t registry.cn-hangzhou.aliyuncs.com/geovis-aiplatform/$(IMAGE_NAME):$(shell echo $1)-alpine $1/alpine
+	$(DOCKER) buildx build --platform="linux/arm64,linux/amd64" --provenance=false --push --pull -t $(REPO_NAME)/$(IMAGE_NAME):$(shell echo $1)-alpine $1/alpine
 	$(DOCKER) images          $(REPO_NAME)/$(IMAGE_NAME):$(shell echo $1)-alpine
 endif
 endif
@@ -106,12 +101,10 @@ test: $(foreach version,$(VERSIONS),test-$(version))
 define test-version
 test-$1: test-prepare build-$1
 ifeq ($(do_default),true)
-    docker pull canvas1996/$(IMAGE_NAME):$(version)
 	$(OFFIMG_LOCAL_CLONE)/test/run.sh -c $(OFFIMG_LOCAL_CLONE)/test/config.sh -c test/postgis-config.sh $(REPO_NAME)/$(IMAGE_NAME):$(version)
 endif
 ifeq ($(do_alpine),true)
 ifneq ("$(wildcard $1/alpine)","")
-    docker pull canvas1996/$(IMAGE_NAME):$(version)-alpine
 	$(OFFIMG_LOCAL_CLONE)/test/run.sh -c $(OFFIMG_LOCAL_CLONE)/test/config.sh -c test/postgis-config.sh $(REPO_NAME)/$(IMAGE_NAME):$(version)-alpine
 endif
 endif
@@ -155,4 +148,3 @@ push-latest: tag-latest $(PUSH_LATEST_DEP)
         $(foreach version,$(VERSIONS),build-$(version)) \
         $(foreach version,$(VERSIONS),test-$(version)) \
         $(foreach version,$(VERSIONS),push-$(version))
-
