@@ -145,7 +145,6 @@ jobs:
         env:
           HUAWEI_TOKEN: ${{ secrets.HUAWEI_TOKEN }}
         run: |
-          skopeo login -u $(echo ${HUAWEI_TOKEN} | awk -F ':' '{print $1}') -p $(echo ${HUAWEI_TOKEN} | awk -F ':' '{print $2}') swr.cn-east-5.myhuaweicloud.com
           rm -rf docker-postgis/Makefile
           grep -rl "LABEL" docker-postgis | xargs sed -i 's#org.opencontainers.image.source="https://github.com/postgis/docker-postgis"#org.opencontainers.image.source="https://github.com/athlonreg/docker"#g'
           cp postgis.Makefile docker-postgis/Makefile
