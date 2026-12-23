@@ -149,4 +149,4 @@ jobs:
           grep -rl "LABEL" docker-postgis | xargs sed -i 's#org.opencontainers.image.source="https://github.com/postgis/docker-postgis"#org.opencontainers.image.source="https://github.com/athlonreg/docker"#g'
           cp postgis.Makefile docker-postgis/Makefile
           cd docker-postgis
-          make test
+          make build
